@@ -18,23 +18,38 @@ Alberto Magno** (Sabiñánigo): Grado Medio de Sistemas Microinformáticos y Red
 - Contacto: `factoriadeproyectos@iessanalberto.com` · 974 480 179 · Paseo La
   Corona, 2 · 22600 Sabiñánigo (Huesca).
 
-## Estado (18/11/2026)
+## Estado (4/12/2026)
 
-**Prototipo terminado, preparado para publicar en GitHub Pages.** Todavía no se
-ha subido nada a internet.
+**Publicado en GitHub Pages y actualizado con los proyectos y el equipo de este
+curso.**
 
 | Pieza | Estado |
 |---|---|
 | Repositorio | <https://github.com/javiflozano/factoria-de-proyectos> (público) |
-| Ramas | `main` (código, 1 commit) y `gh-pages` (sitio compilado) |
+| Ramas | `main` (código) y `gh-pages` (sitio compilado) |
 | Proyecto Astro | 7.4.12, TypeScript strict, salida estática |
-| Colección de contenido | `proyectos` con esquema Zod (incluye `videos`) |
-| Páginas | 5 páginas / 12 rutas |
-| Fichas | 8: 5 destacadas + 3 en desarrollo |
-| Imágenes | 8 optimizadas, ninguna con personas identificables |
+| Colección de contenido | `proyectos` con esquema Zod (incluye `icono` y `descarga`) |
+| Páginas | 5 páginas / 13 rutas |
+| Fichas | 9: 6 destacadas + 3 en desarrollo |
+| Imágenes | Portadas y galerías optimizadas; sin personas identificables |
 | Vídeos | 8 vídeos de YouTube incrustados bajo demanda |
-| Equipo | 7 fichas, **datos de ejemplo** (ver «Pendientes») |
+| Equipo | 7 fichas con **datos reales** (módulos, cargos y tutorías) |
+| Descargas | APK de Game11F 1.2 en `public/descargas/` |
 | Publicación | rama `gh-pages`, comprobada en vivo |
+
+### Actualización del 4/12/2026
+
+- **English Verbs**: enlace a la versión web publicada en Google Sites y texto
+  sobre la app para pizarras interactivas y su posible paso a producción.
+- **Adivina quién… (Game11F)**: ficha nueva con portada, explicación del juego y
+  descarga de la APK para Android (versión de pruebas 1.2).
+- **Iglesias del Serrablo**: ficha actualizada con portada y galería de las
+  iglesias de Gavín, Busa y Oliván, tomadas de la carpeta de Drive del docente.
+- **Profesorado**: sustituidos los datos de ejemplo por los módulos, cargos y
+  tutorías reales de las siete personas del departamento.
+- **Diseño**: iconos de proyecto, logotipo sin fondo, cabecera vectorial,
+  animaciones de aparición, cinta horizontal, carrusel de proyectos, contadores
+  y barra de progreso.
 
 ## Datos confirmados por el docente (18/11/2026)
 
@@ -64,9 +79,8 @@ subcarpeta.
 
 ## Decisiones pendientes
 
-1. **Datos del profesorado**: `src/data/profesorado.ts` tiene los nombres reales
-   con **cargos y reseñas inventados**, publicados tal cual por indicación del
-   docente. Hay que sustituirlos por los definitivos.
+1. **Datos del profesorado**: resuelto el 4/12/2026 con nombres, cargos, ciclos y
+   módulos reales. Pendiente decidir si se añaden fotografías (con permiso).
 2. **Fotografías del equipo**: no hay ninguna. Si se añaden, hacen falta permisos.
 3. **Dominio propio**: si se quiere, se configura con `ASTRO_SITE` y `ASTRO_BASE`
    y un `CNAME`; hoy no existe.
@@ -88,7 +102,7 @@ subcarpeta.
 
 ## Reglas que se han respetado
 
-- Nada publicado: sin remotos, sin deploy, sin DNS.
+- Publicación en GitHub Pages (rama `gh-pages`); sin dominio propio ni DNS.
 - Cero nombres de alumnado en la web.
 - El material de origen no se ha modificado.
 - Contenido en Markdown con Zod; los componentes no llevan texto de proyecto.

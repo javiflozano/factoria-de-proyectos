@@ -1,12 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { ruta } from '../lib/rutas';
+import IconoProyecto from './IconoProyecto.astro';
 
 interface Props {
   proyecto: CollectionEntry<'proyectos'>;
+  indice?: number;
 }
 
-const { proyecto } = Astro.props;
+const { proyecto, indice = 0 } = Astro.props;
 const { data } = proyecto;
 
 const SIGLAS: Array<[RegExp, string]> = [
@@ -35,7 +37,7 @@ const cuando = data.curso ?? (data.anio ? String(data.anio) : null);
 const meta = [cuando, siglas.join(' / ')].filter(Boolean).join(' · ');
 ---
 
-<a class="tarjeta" href={ruta(`/proyectos/${proyecto.id}/`)}>
+<a class="tarjeta revelar" style={`--i:${indice}`} href={ruta(`/proyectos/${proyecto.id}/`)}>
   <div class="tarjeta__media">
     {
       data.imagen ? (
@@ -47,9 +49,19 @@ const meta = [cuando, siglas.join(' / ')].filter(Boolean).join(' · ');
           height="400"
         />
       ) : (
-        <div class="tarjeta__portada" aria-hidden="true">
-          <span>{iniciales}</span>
+        <div
+          class:list={['tarjeta__portada', data.icono && 'tarjeta__portada--simbolo']}
+          aria-hidden="true"
+        >
+          {data.icono ? <IconoProyecto nombre={data.icono} clase="tarjeta__simbolo" /> : <span>{iniciales}</span>}
         </div>
+      )
+    }
+    {
+      data.icono && data.imagen && (
+        <span class="tarjeta__icono" aria-hidden="true">
+          <IconoProyecto nombre={data.icono} />
+        </span>
       )
     }
   </div>
@@ -65,6 +77,11 @@ const meta = [cuando, siglas.join(' / ')].filter(Boolean).join(' · ');
       {
         data.estado === 'desarrollo' && (
           <span class="etiqueta etiqueta--desarrollo">En desarrollo</span>
+        )
+      }
+      {
+        data.descarga && (
+          <span class="etiqueta etiqueta--descarga">Descargable</span>
         )
       }
     </p>

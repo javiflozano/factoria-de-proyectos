@@ -19,9 +19,9 @@ const iniciales = (nombre: string) =>
 >
   <section class="seccion">
     <div class="contenedor">
-      <p class="antetitulo">Quiénes somos</p>
-      <h1>El equipo que hay detrás del taller</h1>
-      <p class="entradilla">
+      <p class="antetitulo revelar">Quiénes somos</p>
+      <h1 class="revelar" style="--i:1">El equipo que hay detrás del taller</h1>
+      <p class="entradilla revelar" style="--i:2">
         Somos el departamento de Informática del IES San Alberto Magno, un centro
         público de Sabiñánigo (Huesca) que imparte Formación Profesional de la
         familia de Informática y Comunicaciones desde el curso 2016-17.
@@ -31,7 +31,7 @@ const iniciales = (nombre: string) =>
 
   <section class="seccion" style="padding-top: 0">
     <div class="contenedor">
-      <div class="lectura">
+      <div class="lectura revelar">
         <h2>Un instituto de pueblo con vocación industrial</h2>
         <p>
           Sabiñánigo es una villa industrial del Alto Gállego, a medio camino entre
@@ -80,8 +80,8 @@ const iniciales = (nombre: string) =>
         </p>
       </div>
 
-      <h2 style="margin-top: 3.5rem">El equipo</h2>
-      <p class="entradilla">
+      <h2 class="revelar" style="margin-top: 3.5rem">El equipo</h2>
+      <p class="entradilla revelar" style="--i:1">
         Somos siete profesores en el departamento, entre el Grado Medio y el
         Grado Superior. Cada proyecto lo lleva uno o dos, pero se revisa entre
         todos.
@@ -89,8 +89,8 @@ const iniciales = (nombre: string) =>
 
       <ul class="equipo">
         {
-          profesorado.map((docente) => (
-            <li>
+          profesorado.map((docente, indice) => (
+            <li class="revelar" style={`--i:${indice}`}>
               <article class="persona">
                 {
                   docente.foto ? (
@@ -111,6 +111,7 @@ const iniciales = (nombre: string) =>
                 <h3>{docente.nombre}</h3>
                 <p class="persona__rol">{docente.rol}</p>
                 <p class="persona__bio">{docente.bio}</p>
+                <p class="persona__modulos">{docente.modulos.join(' · ')}</p>
                 <p class="persona__ciclos">{docente.ciclos.join(' · ')}</p>
               </article>
             </li>
@@ -120,7 +121,7 @@ const iniciales = (nombre: string) =>
 
       <GaleriaVideos videos={videoSmr} titulo="El ciclo, en vídeo" />
 
-      <div class="lectura">
+      <div class="lectura revelar">
         <h2>Dónde estamos</h2>
         <p>
           IES San Alberto Magno<br />
@@ -134,11 +135,11 @@ const iniciales = (nombre: string) =>
 
   <section class="seccion seccion--gris">
     <div class="contenedor">
-      <p class="antetitulo">Los ciclos</p>
-      <h2>Qué se estudia aquí</h2>
+      <p class="antetitulo revelar">Los ciclos</p>
+      <h2 class="revelar" style="--i:1">Qué se estudia aquí</h2>
 
       <ul class="ciclos" style="margin-top: 1.8rem">
-        <li>
+        <li class="revelar revelar--izq" style="--i:1">
           <article class="ciclo">
             <h3>Sistemas Microinformáticos y Redes</h3>
             <p>
@@ -149,7 +150,7 @@ const iniciales = (nombre: string) =>
             </p>
           </article>
         </li>
-        <li>
+        <li class="revelar revelar--der" style="--i:2">
           <article class="ciclo">
             <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
             <p>

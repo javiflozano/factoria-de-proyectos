@@ -7,6 +7,7 @@ anio: 2023
 curso: '2023-2024'
 ciclos:
   - 'Desarrollo de Aplicaciones Multiplataforma'
+icono: 'emprender'
 premios:
   - titulo: 'Ganadores del Escape Room Wall Street'
     entidad: 'CaixaBank Dualiza y FP Innovación'

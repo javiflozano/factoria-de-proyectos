@@ -20,6 +20,9 @@ dist/
 # Worktree temporal de publicación (npm run publicar)
 .deploy/
 
+# Juego de aula: material local, fuera de la web pública
+juego-europa/
+
 # Entorno
 .env
 .env.*

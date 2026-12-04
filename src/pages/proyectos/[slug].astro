@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Carrusel from '../../components/Carrusel.astro';
 import GaleriaVideos from '../../components/GaleriaVideos.astro';
+import IconoProyecto from '../../components/IconoProyecto.astro';
 import { ruta } from '../../lib/rutas';
 
 export async function getStaticPaths() {
@@ -19,6 +20,7 @@ const { Content } = await render(proyecto);
 
 const hayGaleria = data.galeria.length > 1;
 const descripcion = data.resumen;
+const descarga = data.descarga;
 
 // Las rutas de las imágenes viven en el Markdown como «/images/…»; aquí se les
 // aplica el base del sitio para que funcionen también en GitHub Pages.
@@ -39,11 +41,20 @@ const galeria = data.galeria.map((imagen) => ({ ...imagen, src: ruta(imagen.src)
         />
       )
     }
-    <div class="contenedor ficha__contenido">
+    <div class="contenedor ficha__contenido revelar">
       <p class="antetitulo" style="color: var(--naranja-claro)">
         {data.estado === 'desarrollo' ? 'Proyecto en desarrollo' : 'Proyecto destacado'}
       </p>
-      <h1>{data.titulo}</h1>
+      <div class="ficha__titulo-fila">
+        {
+          data.icono && (
+            <span class="ficha__icono" aria-hidden="true">
+              <IconoProyecto nombre={data.icono} />
+            </span>
+          )
+        }
+        <h1>{data.titulo}</h1>
+      </div>
       <p class="ficha__resumen">{data.resumen}</p>
       <p class="ficha__meta">
         {data.curso && <span class="etiqueta">{data.curso}</span>}
@@ -57,7 +68,22 @@ const galeria = data.galeria.map((imagen) => ({ ...imagen, src: ruta(imagen.src)
             <span class="etiqueta etiqueta--premio">Proyecto premiado</span>
           )
         }
+        {
+          data.descarga && (
+            <span class="etiqueta etiqueta--descarga">Descargable</span>
+          )
+        }
       </p>
+      {
+        descarga && (
+          <p class="ficha__descarga">
+            <a class="boton boton--primario" href={ruta(descarga.archivo)} download>
+              {descarga.etiqueta}
+            </a>
+            {descarga.nota && <span>{descarga.nota}</span>}
+          </p>
+        )
+      }
     </div>
   </header>
 
@@ -65,7 +91,7 @@ const galeria = data.galeria.map((imagen) => ({ ...imagen, src: ruta(imagen.src)
     <div>
       {
         data.premios.map((premio) => (
-          <p class="premio">
+          <p class="premio revelar">
             <strong>{premio.titulo}</strong>
             <span>
               {premio.entidad}
@@ -75,7 +101,7 @@ const galeria = data.galeria.map((imagen) => ({ ...imagen, src: ruta(imagen.src)
         ))
       }
 
-      <div class="prosa">
+      <div class="prosa revelar" style="--i:1">
         <Content />
       </div>
 
@@ -94,7 +120,7 @@ const galeria = data.galeria.map((imagen) => ({ ...imagen, src: ruta(imagen.src)
       </p>
     </div>
 
-    <aside class="lateral" aria-label="Datos del proyecto">
+    <aside class="lateral revelar revelar--der" style="--i:2" aria-label="Datos del proyecto">
       <div class="panel">
         <h2>Ficha</h2>
         <dl>
@@ -145,6 +171,19 @@ const galeria = data.galeria.map((imagen) => ({ ...imagen, src: ruta(imagen.src)
                 <li>{tecnologia}</li>
               ))}
             </ul>
+          </div>
+        )
+      }
+
+      {
+        descarga && (
+          <div class="panel panel--descarga">
+            <h2>Descarga</h2>
+            <p>{descarga.etiqueta}</p>
+            <a class="boton boton--fantasma" href={ruta(descarga.archivo)} download>
+              Descargar archivo
+            </a>
+            {descarga.nota && <p class="panel__nota">{descarga.nota}</p>}
           </div>
         )
       }

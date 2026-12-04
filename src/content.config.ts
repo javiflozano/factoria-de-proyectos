@@ -19,6 +19,8 @@ const proyectos = defineCollection({
     ciclos: z.array(z.string()).min(1),
     imagen: z.string().optional(),
     imagenAlt: z.string().optional(),
+    // Icono de la ficha: se pinta en la tarjeta y en la cabecera del proyecto.
+    icono: z.enum(['idiomas', 'emprender', 'patrimonio', 'ciencia']).optional(),
     galeria: z
       .array(z.object({ src: z.string(), alt: z.string() }))
       .default([]),
@@ -43,9 +45,18 @@ const proyectos = defineCollection({
       )
       .default([]),
     tecnologias: z.array(z.string()).default([]),
+    // Enlaces externos (webs, repositorios, notas de prensa).
     enlaces: z
       .array(z.object({ titulo: z.string(), url: z.string().url() }))
       .default([]),
+    // Descarga de un archivo alojado en el propio sitio (APK, PDF…).
+    descarga: z
+      .object({
+        etiqueta: z.string().max(60),
+        archivo: z.string().regex(/^\//, 'La ruta debe empezar por /'),
+        nota: z.string().max(160).optional(),
+      })
+      .optional(),
   }),
 });
 

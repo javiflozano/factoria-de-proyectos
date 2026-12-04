@@ -1,0 +1,628 @@
+/* ==========================================================================
+   Movimiento, portada y detalles del rediseño (diciembre de 2026)
+   Se carga después de global.css: aquí solo hay mejoras y ajustes.
+   ========================================================================== */
+
+/* ---------- Barra de progreso de lectura ---------- */
+
+.progreso {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  height: 3px;
+  background: linear-gradient(90deg, var(--naranja), var(--naranja-claro));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* ---------- Cabecera y marca ---------- */
+
+.cabecera {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.cabecera--compacta {
+  box-shadow: 0 10px 34px rgba(22, 22, 23, 0.1);
+}
+
+.cabecera__barra {
+  transition: min-height 0.25s ease;
+}
+
+.cabecera--compacta .cabecera__barra {
+  min-height: 62px;
+}
+
+.marca__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px rgba(22, 22, 23, 0.16);
+}
+
+.pie__marca img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+/* ---------- Portada ---------- */
+
+.heroe {
+  --mx: 72%;
+  --my: 22%;
+}
+
+.heroe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    560px circle at var(--mx) var(--my),
+    rgba(226, 87, 30, 0.22),
+    rgba(226, 87, 30, 0) 62%
+  );
+  transition: background 0.25s ease;
+}
+
+.heroe__orbes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroe__orbes span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  animation: orbitar 16s ease-in-out infinite alternate;
+}
+
+.heroe__orbes span:nth-child(1) {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  right: 8%;
+  background: rgba(226, 87, 30, 0.55);
+}
+
+.heroe__orbes span:nth-child(2) {
+  width: 300px;
+  height: 300px;
+  bottom: -140px;
+  left: -60px;
+  background: rgba(255, 122, 61, 0.32);
+  animation-delay: -6s;
+}
+
+.heroe__orbes span:nth-child(3) {
+  width: 220px;
+  height: 220px;
+  top: 38%;
+  right: 38%;
+  background: rgba(201, 200, 197, 0.16);
+  animation-delay: -11s;
+}
+
+.heroe__interior {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.heroe h1 {
+  animation: entrar-arriba 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.heroe__entrada {
+  font-size: 1.12rem;
+  max-width: 52ch;
+  color: var(--gris-300);
+}
+
+.heroe__marca {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.heroe__logo {
+  width: min(100%, 430px);
+  height: auto;
+  aspect-ratio: 500 / 266;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 24px 46px rgba(0, 0, 0, 0.5));
+  animation: flotar 7s ease-in-out infinite;
+}
+
+.heroe__lema {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gris-400);
+}
+
+.heroe__lema::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  background: var(--naranja);
+}
+
+/* ---------- Cinta horizontal de tecnologías ---------- */
+
+.cinta {
+  overflow: hidden;
+  padding-block: 1rem;
+  background: var(--gris-950);
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.cinta__pista {
+  display: flex;
+  width: max-content;
+  animation: desfilar 42s linear infinite;
+  will-change: transform;
+}
+
+.cinta:hover .cinta__pista {
+  animation-play-state: paused;
+}
+
+.cinta__grupo {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding-right: 2.4rem;
+  padding-left: clamp(1.2rem, 5vw, 5rem);
+}
+
+.cinta__grupo span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gris-300);
+  white-space: nowrap;
+}
+
+.cinta__grupo span::after {
+  content: '◆';
+  font-size: 0.55rem;
+  color: var(--naranja);
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+
+.js .revelar {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+  will-change: opacity, transform;
+}
+
+.js .revelar--izq {
+  transform: translate3d(-38px, 0, 0);
+}
+
+.js .revelar--der {
+  transform: translate3d(38px, 0, 0);
+}
+
+.js .revelar.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---------- Dos columnas y panel de datos ---------- */
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.panel-datos {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 2rem 2rem 1.6rem;
+  overflow: hidden;
+  background: var(--gris-900);
+  border-radius: var(--radio-grande);
+  color: var(--gris-200);
+  box-shadow: var(--sombra-2);
+}
+
+.panel-datos::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 0 0, rgba(226, 87, 30, 0.55), transparent 70%);
+}
+
+.panel-datos__fila {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-datos__fila strong {
+  font-family: var(--fuente-titulo);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--naranja-claro);
+}
+
+.panel-datos__fila span {
+  font-size: 0.9rem;
+  color: var(--gris-300);
+}
+
+.panel-datos__nota {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--gris-400);
+}
+
+/* ---------- Tarjetas: iconos y detalles ---------- */
+
+.tarjeta__portada--simbolo {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(226, 87, 30, 0.4), transparent 58%),
+    radial-gradient(circle at 78% 82%, rgba(255, 255, 255, 0.1), transparent 60%),
+    linear-gradient(150deg, #3c3c3e, #1f1f21);
+}
+
+.tarjeta__simbolo {
+  width: 92px;
+  height: 92px;
+  color: rgba(255, 255, 255, 0.94);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+
+.tarjeta__icono {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(22, 22, 23, 0.72);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.tarjeta:hover .tarjeta__icono {
+  transform: translateY(-2px) rotate(-4deg);
+  background: rgba(226, 87, 30, 0.85);
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+}
+
+.etiqueta--descarga {
+  background: #e6f6f2;
+  color: #14635a;
+}
+
+/* ---------- Ficha de proyecto ---------- */
+
+.ficha__fondo {
+  animation: zoom-suave 14s ease-out both;
+  opacity: 0.5;
+}
+
+.ficha__cabecera::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 15, 17, 0.62) 0%,
+      rgba(15, 15, 17, 0.28) 55%,
+      rgba(15, 15, 17, 0.1) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(15, 15, 17, 0.95) 8%,
+      rgba(15, 15, 17, 0.8) 52%,
+      rgba(15, 15, 17, 0.55) 100%
+    );
+}
+
+.ficha__titulo-fila {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ficha__icono {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  padding: 13px;
+  border: 1px solid rgba(255, 122, 61, 0.45);
+  border-radius: 16px;
+  background: rgba(226, 87, 30, 0.16);
+  color: var(--naranja-claro);
+}
+
+.ficha__descarga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.ficha__descarga span {
+  font-size: 0.85rem;
+  color: var(--gris-300);
+}
+
+.panel--descarga {
+  border-color: rgba(226, 87, 30, 0.45);
+  background: linear-gradient(180deg, #fff, var(--naranja-suave));
+}
+
+.panel__nota {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Equipo ---------- */
+
+.persona__modulos {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--gris-700);
+}
+
+/* ---------- Banda final oscura ---------- */
+
+.seccion--oscura {
+  position: relative;
+  overflow: hidden;
+  background: var(--gris-950);
+  color: var(--gris-300);
+  isolation: isolate;
+}
+
+.seccion--oscura::before {
+  content: 'FACTORÍA';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: -1;
+  transform: translateY(-50%);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(7rem, 20vw, 19rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.045);
+  white-space: nowrap;
+  animation: deslizar-lento 28s ease-in-out infinite alternate;
+}
+
+.seccion--oscura h2 {
+  color: #fff;
+}
+
+.seccion--oscura .entradilla {
+  color: var(--gris-300);
+}
+
+.seccion--oscura .antetitulo {
+  color: var(--naranja-claro);
+}
+
+/* ---------- Botones con brillo ---------- */
+
+.boton--primario {
+  position: relative;
+  overflow: hidden;
+}
+
+.boton--primario::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.6s ease;
+}
+
+.boton--primario:hover::after {
+  transform: translateX(130%);
+}
+
+/* ---------- Carrusel horizontal de proyectos ---------- */
+
+.rail {
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  padding: 0.4rem 0.2rem 1.2rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gris-300) transparent;
+}
+
+.rail__item {
+  flex: 0 0 min(84vw, 420px);
+  scroll-snap-align: start;
+}
+
+.rail__aviso {
+  margin: 0;
+  text-align: right;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris-500);
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.6deg);
+  }
+}
+
+@keyframes orbitar {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-40px, 34px, 0) scale(1.12);
+  }
+}
+
+@keyframes desfilar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes entrar-arriba {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoom-suave {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes deslizar-lento {
+  from {
+    transform: translate(-4%, -50%);
+  }
+  to {
+    transform: translate(-18%, -50%);
+  }
+}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+
+@media (max-width: 900px) {
+  .dos-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-datos {
+    padding: 1.6rem 1.5rem 1.2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .heroe__interior {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroe__texto {
+    min-width: 0;
+  }
+
+  .heroe__marca {
+    order: -1;
+  }
+
+  .heroe__logo {
+    width: min(100%, 310px);
+  }
+
+  .rail__item {
+    flex-basis: 82vw;
+  }
+
+  .cinta__grupo {
+    gap: 1.6rem;
+    padding-right: 1.6rem;
+  }
+
+  .cinta__grupo span {
+    gap: 1.6rem;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .heroe__logo,
+  .heroe__orbes span,
+  .cinta__pista,
+  .ficha__fondo,
+  .seccion--oscura::before,
+  .heroe h1 {
+    animation: none !important;
+  }
+
+  .progreso {
+    display: none;
+  }
+}

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/movimiento.css';
+import { ClientRouter } from 'astro:transitions';
 import { ruta, absoluta } from '../lib/rutas';
 
 interface Props {
@@ -53,8 +55,20 @@ const tituloCompleto = rutaActual === '/' || rutaActual === baseLimpia
     <meta property="og:description" content={description} />
     <meta property="og:image" content={absoluta(image)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      window.addEventListener('load', function () {
+        if (!window.__movimiento) {
+          document.querySelectorAll('.revelar').forEach(function (elemento) {
+            elemento.classList.add('visible');
+          });
+        }
+      });
+    </script>
+    <ClientRouter />
   </head>
   <body>
+    <div class="progreso" aria-hidden="true"></div>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
     <header class="cabecera">
@@ -62,10 +76,10 @@ const tituloCompleto = rutaActual === '/' || rutaActual === baseLimpia
         <a class="marca" href={ruta('/')}>
           <img
             class="marca__logo"
-            src={ruta('/images/logo-factoria.png')}
+            src={ruta('/favicon.svg')}
             alt=""
-            width="56"
-            height="30"
+            width="44"
+            height="44"
           />
           <span class="marca__texto">
             <span class="marca__nombre">FP2 Factoría de Proyectos</span>
@@ -102,10 +116,10 @@ const tituloCompleto = rutaActual === '/' || rutaActual === baseLimpia
           <div>
             <p class="pie__marca">
               <img
-                src={ruta('/images/logo-factoria.png')}
+                src={ruta('/favicon.svg')}
                 alt=""
-                width="54"
-                height="29"
+                width="40"
+                height="40"
               />
               FP2 Factoría de Proyectos
             </p>
@@ -148,5 +162,83 @@ const tituloCompleto = rutaActual === '/' || rutaActual === baseLimpia
         </div>
       </div>
     </footer>
+
+    <script>
+      let abortar: AbortController | undefined;
+
+      function iniciarPagina() {
+        abortar?.abort();
+        abortar = new AbortController();
+        const { signal } = abortar;
+
+        const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Cabecera compacta y barra de progreso de lectura.
+        const cabecera = document.querySelector<HTMLElement>('.cabecera');
+        const barra = document.querySelector<HTMLElement>('.progreso');
+        const actualizar = () => {
+          const y = window.scrollY;
+          cabecera?.classList.toggle('cabecera--compacta', y > 24);
+          if (barra) {
+            const alto = document.documentElement.scrollHeight - window.innerHeight;
+            barra.style.transform = `scaleX(${alto > 0 ? Math.min(1, y / alto) : 0})`;
+          }
+        };
+        actualizar();
+        window.addEventListener('scroll', actualizar, { passive: true, signal });
+        window.addEventListener('resize', actualizar, { passive: true, signal });
+
+        // Aparición de bloques al hacer scroll (vertical y horizontal).
+        const bloques = Array.from(document.querySelectorAll<HTMLElement>('.revelar'));
+        if (reducido || !('IntersectionObserver' in window)) {
+          bloques.forEach((bloque) => bloque.classList.add('visible'));
+        } else {
+          const observador = new IntersectionObserver(
+            (entradas) => {
+              for (const entrada of entradas) {
+                if (!entrada.isIntersecting) continue;
+                entrada.target.classList.add('visible');
+                observador.unobserve(entrada.target);
+              }
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+          );
+          bloques.forEach((bloque) => observador.observe(bloque));
+        }
+
+        // Contadores del hero y del panel de datos.
+        if (!reducido) {
+          document.querySelectorAll<HTMLElement>('[data-contar]').forEach((elemento) => {
+            const destino = Number(elemento.dataset.contar ?? '0');
+            const inicio = performance.now();
+            const duracion = 1100;
+            const paso = (ahora: number) => {
+              const t = Math.min(1, (ahora - inicio) / duracion);
+              elemento.textContent = String(Math.round(destino * (1 - (1 - t) ** 3)));
+              if (t < 1) requestAnimationFrame(paso);
+            };
+            requestAnimationFrame(paso);
+          });
+        }
+
+        // Luz que sigue al puntero en la portada.
+        const heroe = document.querySelector<HTMLElement>('.heroe');
+        if (heroe && !reducido && window.matchMedia('(pointer: fine)').matches) {
+          heroe.addEventListener(
+            'pointermove',
+            (evento) => {
+              const caja = heroe.getBoundingClientRect();
+              heroe.style.setProperty('--mx', `${((evento.clientX - caja.left) / caja.width) * 100}%`);
+              heroe.style.setProperty('--my', `${((evento.clientY - caja.top) / caja.height) * 100}%`);
+            },
+            { signal }
+          );
+        }
+      }
+
+      document.addEventListener('astro:page-load', iniciarPagina);
+      iniciarPagina();
+      (window as unknown as Record<string, unknown>).__movimiento = true;
+    </script>
   </body>
 </html>

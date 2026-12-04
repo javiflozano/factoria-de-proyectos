@@ -44,6 +44,7 @@ src/
   styles/global.css        Sistema de diseño (gris y naranja corporativos)
 public/
   images/                  Logo, fotos y carteles
+  descargas/               APK de los proyectos (Game11F)
   favicon.svg
   .nojekyll                Evita que GitHub Pages procese el sitio con Jekyll
 docs/
@@ -80,9 +81,9 @@ cookies de terceros por el simple hecho de visitarla.
 
 ## Profesorado
 
-El equipo está en **`src/data/profesorado.ts`**. Ahora mismo las reseñas son de
-ejemplo: los nombres son reales, pero cargos y biografías hay que sustituirlos
-antes de publicar. Cada persona admite una `foto` en `/public/images/equipo/`;
+El equipo está en **`src/data/profesorado.ts`**: nombres, cargos, ciclos y módulos
+son los datos reales del departamento (diciembre de 2026). La `bio` es una frase
+breve de presentación. Cada persona admite una `foto` en `/public/images/equipo/`;
 si no la tiene, se muestran sus iniciales.
 
 ## Publicar en GitHub Pages
@@ -115,4 +116,7 @@ Publicada en GitHub Pages: <https://javiflozano.github.io/factoria-de-proyectos/
 
 - Repositorio: <https://github.com/javiflozano/factoria-de-proyectos> (público).
 - Rama `main`: código fuente. Rama `gh-pages`: sitio compilado y servido.
-- Pendiente: sustituir los datos de ejemplo del profesorado y revisar los textos.
+- Actualizada el 4/12/2026: nuevas fichas (Adivina quién…, Iglesias del Serrablo),
+  descarga de la APK de Game11F, profesorado real y rediseño con animaciones.
+- Pendiente: revisar los textos de las fichas nuevas y decidir si se añaden fotos
+  del equipo (hacen falta permisos).

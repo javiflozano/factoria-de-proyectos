@@ -1,0 +1,61 @@
+---
+export type NombreIcono = 'idiomas' | 'emprender' | 'patrimonio' | 'ciencia';
+
+interface Props {
+  nombre: NombreIcono;
+  clase?: string;
+}
+
+const { nombre, clase = '' } = Astro.props;
+---
+
+<svg
+  class={`icono-proyecto ${clase}`.trim()}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    nombre === 'idiomas' && (
+      <>
+        <circle cx="12" cy="12" r="8.6" />
+        <path d="M3.4 12h17.2" />
+        <path d="M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6S14.4 18.1 12 20.6c-2.4-2.5-3.6-5.4-3.6-8.6S9.6 5.9 12 3.4Z" />
+      </>
+    )
+  }
+  {
+    nombre === 'emprender' && (
+      <>
+        <path d="M3 9.4 12 4l9 5.4" />
+        <path d="M5 10.2v7.9M9.6 10.2v7.9M14.4 10.2v7.9M19 10.2v7.9" />
+        <path d="M3 20.4h18" />
+      </>
+    )
+  }
+  {
+    nombre === 'patrimonio' && (
+      <>
+        <path d="M7 20.5V8.2l5-4.1 5 4.1v12.3" />
+        <path d="M4 20.5h16" />
+        <path d="M10 20.5v-5.2a2 2 0 0 1 4 0v5.2" />
+        <path d="M9.2 10.4h5.6" />
+      </>
+    )
+  }
+  {
+    nombre === 'ciencia' && (
+      <>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+        <ellipse cx="12" cy="12" rx="9" ry="4" />
+        <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)" />
+      </>
+    )
+  }
+</svg>

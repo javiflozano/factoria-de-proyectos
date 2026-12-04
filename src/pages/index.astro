@@ -11,6 +11,21 @@ const proyectos = (await getCollection('proyectos')).sort(
 const destacados = proyectos.filter((p) => p.data.estado === 'destacado');
 const enDesarrollo = proyectos.filter((p) => p.data.estado === 'desarrollo');
 const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
+
+const cinta = [
+  'DAM',
+  'SMR',
+  'Android',
+  'Kotlin',
+  'Patrimonio',
+  'Accesibilidad',
+  'Emprendimiento',
+  'Python',
+  'Redes',
+  'Cloud',
+  '11F',
+  'Datos',
+];
 ---
 
 <BaseLayout
@@ -18,53 +33,76 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
   description="Proyectos reales del alumnado de Formación Profesional del IES San Alberto Magno de Sabiñánigo: aplicaciones, patrimonio, accesibilidad y tecnología con impacto en el territorio."
 >
   <section class="heroe">
+    <div class="heroe__orbes" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
     <div class="contenedor heroe__interior">
-      <div>
-        <p class="antetitulo" style="color: var(--naranja-claro)">Formación Profesional · Informática</p>
-        <h1>
-          Donde las ideas del aula se convierten en
+      <div class="heroe__texto">
+        <p class="antetitulo revelar" style="color: var(--naranja-claro)">
+          Formación Profesional · Informática
+        </p>
+        <h1 class="revelar" style="--i:1">
+          Donde las ideas del aula se convierten en{' '}
           <span class="heroe__titulo-destacado">proyectos reales</span>
         </h1>
-        <p>
+        <p class="heroe__entrada revelar" style="--i:2">
           En la Factoría de Proyectos del IES San Alberto Magno de Sabiñánigo,
           el alumnado de Sistemas Microinformáticos y Redes y de Desarrollo de
           Aplicaciones Multiplataforma programa para gente de verdad: para
           viajeros, para personas mayores, para quien necesita ayuda.
         </p>
-        <div class="heroe__acciones">
+        <div class="heroe__acciones revelar" style="--i:3">
           <a class="boton boton--primario" href={ruta('/proyectos/')}>Ver los proyectos</a>
           <a class="boton boton--claro" href={ruta('/quienes-somos/')}>Quiénes somos</a>
         </div>
 
-        <div class="heroe__cifras">
+        <div class="heroe__cifras revelar" style="--i:4">
           <div class="cifra">
-            <span class="cifra__valor">{proyectos.length}</span>
+            <span class="cifra__valor" data-contar={proyectos.length}>{proyectos.length}</span>
             <span class="cifra__texto">Proyectos publicados</span>
           </div>
           <div class="cifra">
-            <span class="cifra__valor">{conPremio.length}</span>
+            <span class="cifra__valor" data-contar={conPremio.length}>{conPremio.length}</span>
             <span class="cifra__texto">Reconocidos con premios</span>
           </div>
           <div class="cifra">
-            <span class="cifra__valor">2</span>
+            <span class="cifra__valor" data-contar="2">2</span>
             <span class="cifra__texto">Ciclos de informática</span>
           </div>
         </div>
       </div>
 
-      <img
-        class="heroe__logo"
-        src={ruta('/images/logo-factoria.png')}
-        alt="Logotipo de FP2 Factoría de Proyectos"
-        width="500"
-        height="266"
-      />
+      <div class="heroe__marca revelar revelar--der" style="--i:2">
+        <img
+          class="heroe__logo"
+          src={ruta('/images/logo-factoria-transparente.png')}
+          alt="Logotipo de FP2 Factoría de Proyectos"
+          width="500"
+          height="266"
+        />
+        <p class="heroe__lema">Taller de software · Sabiñánigo</p>
+      </div>
     </div>
   </section>
 
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta__pista">
+      {
+        [0, 1].map((vuelta) => (
+          <div class="cinta__grupo">
+            {cinta.map((texto) => (
+              <span>{texto}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
   <section class="seccion">
-    <div class="contenedor">
-      <div class="lectura">
+    <div class="contenedor dos-columnas">
+      <div class="lectura revelar revelar--izq">
         <p class="antetitulo">Qué es la Factoría</p>
         <h2>Un taller de software con acento del Pirineo</h2>
         <p class="entradilla">
@@ -87,12 +125,35 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
           práctica de un producto.
         </p>
       </div>
+
+      <aside class="panel-datos revelar revelar--der" style="--i:1" aria-label="La Factoría en cifras">
+        <div class="panel-datos__fila">
+          <strong data-contar={proyectos.length}>{proyectos.length}</strong>
+          <span>proyectos en el catálogo</span>
+        </div>
+        <div class="panel-datos__fila">
+          <strong data-contar={conPremio.length}>{conPremio.length}</strong>
+          <span>reconocidos con premios</span>
+        </div>
+        <div class="panel-datos__fila">
+          <strong data-contar="2">2</strong>
+          <span>ciclos, un mismo taller</span>
+        </div>
+        <div class="panel-datos__fila">
+          <strong>2016</strong>
+          <span>curso en que arrancó la Factoría</span>
+        </div>
+        <p class="panel-datos__nota">
+          Del aula al territorio: encargos reales, entrega pública y alumnado que
+          firma lo que hace.
+        </p>
+      </aside>
     </div>
   </section>
 
   <section class="seccion seccion--gris">
     <div class="contenedor">
-      <div class="encabezado-seccion">
+      <div class="encabezado-seccion revelar">
         <div>
           <p class="antetitulo">Proyectos destacados</p>
           <h2>Los que más lejos han llegado</h2>
@@ -102,9 +163,9 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
 
       <ul class="rejilla">
         {
-          destacados.map((proyecto) => (
+          destacados.map((proyecto, indice) => (
             <li>
-              <ProyectoCard proyecto={proyecto} />
+              <ProyectoCard proyecto={proyecto} indice={indice} />
             </li>
           ))
         }
@@ -114,7 +175,7 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
 
   <section class="seccion">
     <div class="contenedor">
-      <div class="encabezado-seccion">
+      <div class="encabezado-seccion revelar">
         <div>
           <p class="antetitulo">Ahora mismo</p>
           <h2>Proyectos en desarrollo</h2>
@@ -122,29 +183,30 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
         <p>Lo que está en el taller este curso</p>
       </div>
 
-      <ul class="rejilla">
+      <div class="rail" role="list" aria-label="Proyectos en desarrollo">
         {
-          enDesarrollo.map((proyecto) => (
-            <li>
-              <ProyectoCard proyecto={proyecto} />
-            </li>
+          enDesarrollo.map((proyecto, indice) => (
+            <div class="rail__item" role="listitem">
+              <ProyectoCard proyecto={proyecto} indice={indice} />
+            </div>
           ))
         }
-      </ul>
+      </div>
+      <p class="rail__aviso" aria-hidden="true">Desliza para ver todos →</p>
     </div>
   </section>
 
   <section class="seccion seccion--gris">
     <div class="contenedor">
-      <p class="antetitulo">Los ciclos</p>
-      <h2>Donde se construye todo esto</h2>
-      <p class="entradilla">
+      <p class="antetitulo revelar">Los ciclos</p>
+      <h2 class="revelar" style="--i:1">Donde se construye todo esto</h2>
+      <p class="entradilla revelar" style="--i:2">
         Dos ciclos, un mismo taller. Uno se ocupa de las redes y los sistemas;
         el otro, del software que corre encima.
       </p>
 
       <ul class="ciclos" style="margin-top: 2rem">
-        <li>
+        <li class="revelar revelar--izq" style="--i:1">
           <article class="ciclo">
             <h3>Sistemas Microinformáticos y Redes</h3>
             <p>
@@ -154,7 +216,7 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
             </p>
           </article>
         </li>
-        <li>
+        <li class="revelar revelar--der" style="--i:2">
           <article class="ciclo">
             <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
             <p>
@@ -168,9 +230,9 @@ const conPremio = proyectos.filter((p) => p.data.premios.length > 0);
     </div>
   </section>
 
-  <section class="seccion">
+  <section class="seccion seccion--oscura">
     <div class="contenedor">
-      <div class="lectura">
+      <div class="lectura revelar">
         <p class="antetitulo">Colabora</p>
         <h2>¿Tienes un proyecto en mente?</h2>
         <p class="entradilla">
